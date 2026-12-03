@@ -88,3 +88,6 @@ include = ["webarchiver*"]
 
 [tool.vulture]
 ignore_names = ["request", "config"]
+
+[tool.complexity]
+census = true
