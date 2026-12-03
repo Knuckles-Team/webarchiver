@@ -7,19 +7,30 @@ submissions propagate to the caller. Invoke only for authorized source reads.
 
 from __future__ import annotations
 
+import hashlib
+from pathlib import Path
 from typing import Any
 
 from scion_sdk.ingest import (
     ChangeSet,
+    ContractSource,
     Document,
     Entity,
-    IngestBinding,
     KnowledgeIngest,
     MediaAsset,
     current_ingest,
 )
 
-_BINDING = IngestBinding(connector="webarchiver-mcp", stream="webarchiver")
+#: The local declaration the engine must have accepted: the connector's data sources
+#: and schema mappings.
+_DECLARATION = Path(__file__).parent / "connector_sources.py"
+
+#: The contract every binding of this connector runs under; its digest is the
+#: SHA-256 of the shipped declaration, so a changed declaration is refused
+#: (``contract_not_accepted``) until the engine accepts the new one.
+CONTRACT = ContractSource(digest=hashlib.sha256(_DECLARATION.read_bytes()).hexdigest())
+
+_BINDING = CONTRACT.bind("webarchiver-mcp", "webarchiver")
 
 
 async def _submit(changes: ChangeSet, ingest: KnowledgeIngest | None) -> dict[str, int]:
