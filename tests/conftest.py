@@ -10,6 +10,8 @@ import pytest
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
+ENTITY_BODY = b'{"@id": "urn:example:1", "name": "Example", "n": 3}'
+
 ROUTES: dict[str, tuple[int, str, bytes, dict[str, str]]] = {
     "/robots.txt": (
         200,
@@ -21,6 +23,13 @@ ROUTES: dict[str, tuple[int, str, bytes, dict[str, str]]] = {
         200,
         "text/html; charset=utf-8",
         (FIXTURES / "article.html").read_bytes(),
+        {},
+    ),
+    "/entity.json": (200, "application/json", ENTITY_BODY, {}),
+    "/entity.jsonld": (
+        200,
+        "application/ld+json; charset=utf-8",
+        ENTITY_BODY,
         {},
     ),
     "/moved": (301, "text/plain", b"", {"Location": "/article"}),

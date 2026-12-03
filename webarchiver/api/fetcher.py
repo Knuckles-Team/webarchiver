@@ -70,7 +70,7 @@ class Fetcher:
             retry=RetryPolicy(max_attempts=1),
             headers={
                 "User-Agent": self.policy.user_agent,
-                "Accept": "text/html,application/xhtml+xml,text/plain;q=0.9,*/*;q=0.1",
+                "Accept": "text/html,application/xhtml+xml,application/json,application/ld+json,text/plain;q=0.9,*/*;q=0.1",
             },
             allow_plaintext=True,
             pin_egress=self.transport is None,

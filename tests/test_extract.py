@@ -12,7 +12,7 @@ from scion_sdk.ports.web_source import (
     content_digest,
 )
 
-from tests.conftest import FIXTURES
+from tests.conftest import ENTITY_BODY, FIXTURES
 from webarchiver.api import (
     ApiClientSystem,
     FetchPolicy,
@@ -155,3 +155,20 @@ async def test_result_provenance(site: str) -> None:
     )
     assert result.retrieved_at.endswith("+00:00")
     assert result.content_type.startswith("text/html")
+
+
+@pytest.mark.spec("CONN-WEBARCHIVER-WEB-SOURCE-R002")
+@pytest.mark.parametrize(
+    ("path", "media"),
+    [("/entity.json", "application/json"), ("/entity.jsonld", "application/ld+json")],
+)
+async def test_json_entity_document_passes_through(
+    site: str, path: str, media: str
+) -> None:
+    page = await WebarchiverSource(_client().fetcher).fetch(
+        WebFetchRequest(url=f"{site}{path}")
+    )
+    assert page.text_markdown == ENTITY_BODY.decode()
+    assert page.content_type.split(";", 1)[0] == media
+    assert page.content_digest == hashlib.sha256(ENTITY_BODY).hexdigest()
+    assert page.byte_count == len(ENTITY_BODY)
