@@ -11,9 +11,9 @@ classifiers = [ "Development Status :: 5 - Production/Stable", "License :: OSI A
 requires-python = ">=3.12,<3.15"
 dependencies = [
     "scion-sdk[mcp]>=0.14.1,<0.15",
-    "trafilatura>=2.0.0,<3.0.0",
-    "lxml>=6.0.0",
-    "playwright>=1.55.0,<2.0.0",
+    "trafilatura>=2.4.0,<3.0.0",
+    "lxml>=6.2.1",
+    "playwright>=1.65.3,<2.0.0",
 ]
 [[project.authors]]
 name = "Repository Maintainers"
@@ -28,7 +28,7 @@ all = [
     "scion-sdk[mcp]>=0.14.1,<0.15",
 ]
 test = [
-    "pytest-xdist>=3.6.0", "pytest", "pytest-asyncio", "pytest-cov",]
+    "pytest-xdist>=3.8.0", "pytest", "pytest-asyncio", "pytest-cov",]
 
 [project.scripts]
 webarchiver-mcp = "scion_sdk.cli:serve"
