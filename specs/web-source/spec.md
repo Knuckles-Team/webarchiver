@@ -24,6 +24,7 @@ Out of scope: search, page selection, enrichment and citations. The engine owns 
 ## Delivery mapping
 
 Component: webarchiver connector
+Part: conn.knowledge.webarchiver — webarchiver
 
 Code: ../../webarchiver/__init__.py
 
