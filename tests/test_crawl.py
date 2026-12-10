@@ -42,7 +42,7 @@ async def test_crawl_patterns_and_page_cap(site: str) -> None:
     assert len(capped.urls) == 2 and capped.truncated is True
     for bad in ({"max_pages": 1001}, {"max_depth": 11}, {"include": ["("]}):
         with pytest.raises(PolicyRefused) as refused:
-            await _client().crawl(f"{site}/docs/", **bad)  # type: ignore[arg-type]
+            await _client().crawl(f"{site}/docs/", **bad)
         assert refused.value.reason == "policy_refused"
 
 

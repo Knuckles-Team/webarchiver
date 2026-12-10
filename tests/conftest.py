@@ -60,7 +60,7 @@ ROUTES: dict[str, tuple[int, str, bytes, dict[str, str]]] = {
 
 
 class _Handler(BaseHTTPRequestHandler):
-    def do_GET(self) -> None:  # noqa: N802 - stdlib handler name
+    def do_GET(self) -> None:  # stdlib handler name
         status, ctype, body, headers = ROUTES.get(
             self.path, (404, "text/plain", b"not found", {})
         )

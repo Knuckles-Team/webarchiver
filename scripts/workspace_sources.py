@@ -162,7 +162,7 @@ class SourceDriftFinding:
     member_name: str
     raw_value: str
 
-    def __str__(self) -> str:  # pragma: no cover - human formatting only
+    def __str__(self) -> str:  # human formatting only
         return (
             f"{self.pyproject_path}: [tool.uv.sources] {self.member_name!r} = "
             f"{self.raw_value!r} — a workspace member must use "

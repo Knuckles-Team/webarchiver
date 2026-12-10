@@ -112,7 +112,7 @@ class Browser:
                 ),
                 self.navigation_timeout_ms / 1000,
             )
-        except Exception as exc:  # noqa: BLE001 - launch failure is typed
+        except Exception as exc:  # launch failure is typed
             await self._playwright.stop()
             self._playwright = None
             raise PolicyRefused(
@@ -164,7 +164,7 @@ class Browser:
             response = await page.goto(
                 url, wait_until="networkidle", timeout=self.navigation_timeout_ms
             )
-        except Exception as exc:  # noqa: BLE001 - Playwright raises its own types
+        except Exception as exc:  # Playwright raises its own types
             await context.close()
             raise PolicyRefused("upstream_failed", url, type(exc).__name__) from exc
         status = response.status if response is not None else 0
