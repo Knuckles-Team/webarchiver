@@ -96,7 +96,7 @@ def install_windows_simulation(
     blocked_set = set(blocked)
     real_import = builtins.__import__
 
-    def _blocking_import(name, globals=None, locals=None, fromlist=(), level=0):  # noqa: A002
+    def _blocking_import(name, globals=None, locals=None, fromlist=(), level=0):
         top = name.split(".", 1)[0]
         if top in blocked_set:
             raise ModuleNotFoundError(

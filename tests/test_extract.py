@@ -28,7 +28,7 @@ async def _extract(url: str) -> WebPageResult:
 
 def _client(**policy: object) -> ApiClientSystem:
     return ApiClientSystem(
-        FetchPolicy(min_interval_s=0.0, **policy),  # type: ignore[arg-type]
+        FetchPolicy(min_interval_s=0.0, **policy),
         allow_loopback=True,
     )
 

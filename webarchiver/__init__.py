@@ -54,12 +54,12 @@ for module_name, extra_name in OPTIONAL_MODULES.items():
 __all__.extend(["_MCP_AVAILABLE"])
 
 
-from scion_sdk.connector import Connector  # noqa: E402
+from scion_sdk.connector import Connector
 
-from webarchiver import mcp as _tools  # noqa: E402
-from webarchiver.api import ApiClientSystem  # noqa: E402
-from webarchiver.auth import get_client  # noqa: E402
-from webarchiver.mcp_server import register_web_surface  # noqa: E402
+from webarchiver import mcp as _tools
+from webarchiver.api import ApiClientSystem
+from webarchiver.auth import get_client
+from webarchiver.mcp_server import register_web_surface
 
 connector = Connector(
     api=ApiClientSystem,

@@ -25,7 +25,7 @@ from urllib.parse import urljoin, urlsplit
 
 try:
     import yaml
-except ImportError as exc:  # pragma: no cover - exercised by package users
+except ImportError as exc:  # exercised by package users
     yaml = None
     _YAML_IMPORT_ERROR = exc
 else:
@@ -45,7 +45,7 @@ if yaml is not None:
     _MkdocsLoader.add_multi_constructor(
         "tag:yaml.org,2002:python/name:", _construct_python_name
     )
-else:  # pragma: no cover - only used when the optional parser is absent
+else:  # only used when the optional parser is absent
     _MkdocsLoader = None
 
 

@@ -159,7 +159,7 @@ class RobotsCache:
             if refused.reason in {"egress_denied", "policy_refused"}:
                 raise
             status, body = 503, ""
-        except Exception:  # noqa: BLE001 - any transport failure is "unreachable"
+        except Exception:  # any transport failure is "unreachable"
             status, body = 503, ""
         if status >= 500:
             parser.disallow_all = True

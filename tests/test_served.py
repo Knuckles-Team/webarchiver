@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import os
-
 import pytest
 from fastmcp import Client
 
@@ -61,13 +59,8 @@ async def test_tools_call_reaches_extractor(site: str, loopback: None) -> None:
     assert body["title"] == "Pod disruption budgets explained"
 
 
-def _chromium_available() -> bool:
-    """Browser tests run where Chromium and its libraries exist (the image)."""
-    return os.environ.get("WEBARCHIVER_BROWSER_TESTS") == "1"
-
-
 @pytest.mark.spec("CONN-WEBARCHIVER-WEB-SOURCE-R001.3")
-@pytest.mark.skipif(not _chromium_available(), reason="Chromium is not installed")
+@pytest.mark.browser
 async def test_render_and_screenshot_in_headless_chromium(site: str) -> None:
     from webarchiver.api import ApiClientSystem, FetchPolicy
 
