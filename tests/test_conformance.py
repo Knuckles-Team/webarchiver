@@ -18,6 +18,7 @@ INTERVAL = 0.3
 
 
 @pytest.mark.spec("CONN-WEBARCHIVER-WEB-SOURCE-R001.1")
+@pytest.mark.spec("CONN-WEBARCHIVER-WEB-SOURCE-R001.6")
 @pytest.mark.spec("CONN-WEBARCHIVER-WEB-SOURCE-R001.10")
 async def test_webarchiver_conforms_to_the_web_source_contract(
     monkeypatch: pytest.MonkeyPatch,
