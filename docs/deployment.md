@@ -4,7 +4,7 @@ This page covers documentation delivery and running `webarchiver` as long-lived 
 
 ## Documentation site
 
-Authorized public publication through mcp-builder includes GitHub Pages using the
+Authorized public publication through connector-builder includes GitHub Pages using the
 checked `.github/workflows/pages.yml`, `mkdocs.yml` and `docs/` sources. Private
 repository publication stays private and does not enable Pages. When using another
 publication process, configure Pages to use GitHub Actions before running the
