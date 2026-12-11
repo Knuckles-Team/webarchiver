@@ -10,7 +10,7 @@ readme = "README.md"
 classifiers = [ "Development Status :: 5 - Production/Stable", "License :: OSI Approved :: MIT License", "Environment :: Console", "Operating System :: POSIX :: Linux", "Programming Language :: Python :: 3", "Programming Language :: Python :: 3.12", "Programming Language :: Python :: 3.13", "Programming Language :: Python :: 3.14",]
 requires-python = ">=3.12,<3.15"
 dependencies = [
-    "scion-sdk[mcp]>=0.14.1,<0.15",
+    "scion-sdk[mcp]>=0.16.0,<0.17",
     "trafilatura>=2.4.0,<3.0.0",
     "lxml>=6.2.1",
     "playwright>=1.65.3,<2.0.0",
@@ -23,9 +23,9 @@ email = "maintainers@knuckles.team"
 text = "MIT"
 
 [project.optional-dependencies]
-mcp = [ "scion-sdk[mcp]>=0.14.1,<0.15",]
+mcp = [ "scion-sdk[mcp]>=0.16.0,<0.17",]
 all = [
-    "scion-sdk[mcp]>=0.14.1,<0.15",
+    "scion-sdk[mcp]>=0.16.0,<0.17",
 ]
 test = [
     "pytest-xdist>=3.8.0", "pytest", "pytest-asyncio", "pytest-cov",]
