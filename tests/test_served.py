@@ -30,6 +30,7 @@ def loopback(monkeypatch: pytest.MonkeyPatch):
 
 
 @pytest.mark.spec("CONN-WEBARCHIVER-WEB-SOURCE-R001.3")
+@pytest.mark.spec("CONN-WEBARCHIVER-WEB-SOURCE-R001")
 async def test_one_read_only_tool_per_operation() -> None:
     server, _args, _mw = get_mcp_instance(command_args=[])
     async with Client(server) as client:
