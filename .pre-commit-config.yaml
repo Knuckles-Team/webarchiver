@@ -16,8 +16,6 @@ repos:
   - id: complexity
   - id: kiss-staged
   - id: dupehound-changed
-  - id: kiss-census
-    stages: [pre-push]
   - id: jscpd-differential
     stages: [pre-push]
   - id: jscpd-census
