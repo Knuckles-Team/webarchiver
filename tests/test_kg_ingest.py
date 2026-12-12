@@ -53,3 +53,15 @@ def test_submit_failure_propagates():
 
     with pytest.raises(RuntimeError, match="rejected source"):
         asyncio.run(kg_ingest.ingest_records([{"id": "one"}], ingest=RejectedIngest()))
+
+
+@pytest.mark.spec("CONN-WEBARCHIVER-WEB-SOURCE-R001.8")
+def test_manifest_maps_document_and_chunk():
+    """The served declaration maps both record types onto the core classes."""
+    from scion_sdk.ingest.live_declaration import load_declaration
+
+    declaration = load_declaration("webarchiver")
+    assert declaration.connector == "webarchiver-mcp"
+    for record_type in ("Document", "Chunk"):
+        mapping = declaration.schema_mappings[record_type]
+        assert mapping.ontology_class == record_type

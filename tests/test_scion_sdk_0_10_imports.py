@@ -7,6 +7,8 @@ import importlib
 import importlib.util
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parent.parent
 SKIP = {".git", ".venv", "venv", "node_modules", "build", "dist", ".tox", "__pycache__"}
 
@@ -24,6 +26,7 @@ def _is_sdk(name: str | None) -> bool:
     return bool(name) and (name == "scion_sdk" or name.startswith("scion_sdk."))
 
 
+@pytest.mark.spec("CONN-WEBARCHIVER-WEB-SOURCE-R004")
 def test_every_scion_sdk_import_resolves_on_the_pinned_release() -> None:
     missing: list[str] = []
     for path in _python_files():
