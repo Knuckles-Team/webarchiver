@@ -43,8 +43,8 @@ Run `uv run pytest tests` and `pre-commit run --all-files` from the repository r
 
 ## Row test entries
 
-- `CONN-WEBARCHIVER-WEB-SOURCE-R006`: `tests/test_scion_0_17.py::test_the_scion_sdk_0_17_line_is_served` — parses pyproject.toml, asserts every scion-sdk requirement holds >=0.17.0,<0.18, reads uv.lock for a resolved 0.17.x scion-sdk, and imports the SDK RefusalError the served refusals ride on.
-- `CONN-WEBARCHIVER-WEB-SOURCE-R007`: `tests/test_link_emission.py::test_a_capture_carries_the_normalized_citation_key`, `tests/test_link_emission.py::test_an_unusable_url_refuses_one_edge_not_the_run`, `tests/test_link_emission.py::test_every_capture_class_is_an_anchor_of_the_contract`, `tests/test_link_emission.py::test_the_submission_builds_an_engine_request` (the emitted record carries the edge with the contract and role, the key normalizes through the contract, and a record with an unusable key yields a counted per-edge refusal that does not fail the run)
+- `CONN-WEBARCHIVER-WEB-SOURCE-R006`: `tests/test_scion_0_17.py::test_the_scion_sdk_0_17_line_is_served` — parses pyproject.toml, asserts every scion-sdk requirement holds >=0.17.1,<0.18, reads uv.lock for a resolved 0.17.x scion-sdk, and imports the SDK RefusalError the served refusals ride on.
+- `CONN-WEBARCHIVER-WEB-SOURCE-R007`: `tests/test_link_emission.py::test_a_capture_carries_the_normalized_citation_key`, `tests/test_link_emission.py::test_an_unusable_url_refuses_one_edge_not_the_run`, `tests/test_link_emission.py::test_every_capture_class_is_an_anchor_of_the_contract`, `tests/test_link_emission.py::test_the_submission_builds_an_engine_request` (the emitted record carries the edge with the contract and role, the key normalizes through the contract, and a record with an unusable key yields a counted per-edge refusal that does not fail the run), `tests/test_served_declaration.py::test_the_served_declaration_carries_the_declared_edges`
 
 ## Failure modes
 
