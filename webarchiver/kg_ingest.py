@@ -16,9 +16,19 @@ from scion_sdk.ingest import (
     ContractSource,
     Document,
     Entity,
+    EntityRef,
     KnowledgeIngest,
     MediaAsset,
+    Relationship,
     current_ingest,
+)
+from scion_sdk.links import (
+    HAS_LINK_KEY,
+    LINK_KEY_NODE_TYPE,
+    LinkContractError,
+    get_contract,
+    key_node_id,
+    normalize_key,
 )
 
 #: The local declaration the engine must have accepted: the connector's data sources
@@ -31,6 +41,16 @@ _DECLARATION = Path(__file__).parent / "connector_sources.py"
 CONTRACT = ContractSource(digest=hashlib.sha256(_DECLARATION.read_bytes()).hexdigest())
 
 _BINDING = CONTRACT.bind("webarchiver-mcp", "webarchiver")
+
+#: The citation-to-capture join: a capture is the anchor, keyed by its fetched URL.
+CITATION_CONTRACT = "source-citation-link"
+
+#: The record class of each kind of capture the connector serves.
+CAPTURE_TYPES: dict[str, str] = {
+    "fetched": "FetchedWebPage",
+    "rendered": "RenderedWebPage",
+    "screenshot": "WebPageScreenshot",
+}
 
 
 async def _submit(changes: ChangeSet, ingest: KnowledgeIngest | None) -> dict[str, int]:
@@ -102,3 +122,56 @@ async def ingest_blob(
         ),
         ingest,
     )
+
+
+async def ingest_captures(
+    captures: list[dict[str, Any]], *, ingest: KnowledgeIngest | None = None
+) -> dict[str, int]:
+    """Submit captured pages, each anchored on the shared citation key of its URL.
+
+    A capture is ``{"id", "url", "kind"}`` with ``kind`` one of ``CAPTURE_TYPES``.
+    The key is the ``source-citation-link`` contract's normalization of the
+    fetched URL, so a citation elsewhere that names the same page reaches the
+    capture. A URL that is no key refuses that one edge: the capture is still
+    submitted, and ``link_refusals`` counts it.
+    """
+    contract = get_contract(CITATION_CONTRACT)
+    entities: dict[str, Entity] = {}
+    relationships: list[Relationship] = []
+    refused = 0
+    for capture in captures:
+        record_id = capture.get("id")
+        if record_id is None or not str(record_id).strip():
+            raise ValueError("each capture needs a stable id")
+        record_type = CAPTURE_TYPES[str(capture["kind"])]
+        record_id = str(record_id)
+        entities[record_id] = Entity(
+            id=record_id, node_type=record_type, properties={"url": capture["url"]}
+        )
+        try:
+            key = normalize_key(contract, capture["url"])
+        except LinkContractError:
+            refused += 1
+            continue
+        node_id = key_node_id(contract, key)
+        entities[node_id] = Entity(
+            id=node_id,
+            node_type=LINK_KEY_NODE_TYPE,
+            properties={"contract": contract.name, "key": key},
+        )
+        relationships.append(
+            Relationship(
+                source=EntityRef(id=record_id, node_type=record_type),
+                target=node_id,
+                relationship=HAS_LINK_KEY,
+            )
+        )
+    if not entities:
+        raise ValueError("ingest_captures needs at least one capture")
+    sent = await _submit(
+        ChangeSet(
+            entities=tuple(entities.values()), relationships=tuple(relationships)
+        ),
+        ingest,
+    )
+    return {**sent, "link_refusals": refused}
