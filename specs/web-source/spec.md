@@ -251,3 +251,5 @@ The capture classes join with the classes other fleet connectors serve through t
 | FR-014 | `CONN-WEBARCHIVER-WEB-SOURCE-R003.1` | plan.md Production caller chain | T-014 | tests/test_content_pack.py::test_every_class_rolls_up_to_medulla_core |
 | FR-015 | `CONN-WEBARCHIVER-WEB-SOURCE-R003.2` | plan.md Production caller chain | T-015 | tests/test_content_pack.py::test_access_contracts_route_every_class_to_a_served_tool |
 | FR-016 | `CONN-WEBARCHIVER-WEB-SOURCE-R003.3` | plan.md Production caller chain | T-016 | tests/test_content_pack.py::test_prompts_and_skills_are_served_as_agent_definitions |
+
+Cross-repo ID: PIPE-PAGES-R071 (pipelines' video hosting rule — the release-asset publication of CONN-WEBARCHIVER-WEB-SOURCE-R009; it resolves against pipelines' main when its hosting PR merges).
