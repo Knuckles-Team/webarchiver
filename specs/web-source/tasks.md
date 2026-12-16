@@ -24,3 +24,5 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [ ] T018 [US1] CONN-WEBARCHIVER-WEB-SOURCE-R005 Pack extends only the core ontology.
 - [x] T019 [US1] CONN-WEBARCHIVER-WEB-SOURCE-R006 Serve the scion-sdk 0.17 line: move the pin, relock, and bind the test.
 - [x] T020 [US1] CONN-WEBARCHIVER-WEB-SOURCE-R007 Emit the anchor edge of the capture helper on the shared citation contract and bind the tests.
+- [ ] T021 [US1] CONN-WEBARCHIVER-WEB-SOURCE-R008 Commit the narration source (docs/video/script.json + scene.json) and the scene content digest record.
+- [ ] T022 [US1] CONN-WEBARCHIVER-WEB-SOURCE-R009 Bind the contract test, embed the video by release asset URL in README.md and keep the digest record in step with the sources.

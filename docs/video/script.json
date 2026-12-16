@@ -1,0 +1,37 @@
+{
+  "topic": "webarchiver — web page fetch, extraction, render and screenshot connector",
+  "voice": "af_heart",
+  "speed": 165,
+  "sentences": [
+    {
+      "beat": "hook",
+      "source": "README.md",
+      "text": "DOMs, full-page screenshots and outbound links."
+    },
+    {
+      "beat": "framing",
+      "source": "README.md",
+      "text": "webarchiver serves its domain over MCP as an agent-connector-sdk connector."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "The MCP surface has one typed, read-only tool per operation."
+    },
+    {
+      "beat": "use",
+      "source": "README.md",
+      "text": "Keep MCP examples and environment documentation aligned with the implemented settings."
+    },
+    {
+      "beat": "start",
+      "source": "README.md",
+      "text": "It holds no credentials."
+    },
+    {
+      "beat": "start",
+      "source": "README.md",
+      "text": "The server supports local stdio and authenticated streamable-http deployments."
+    }
+  ]
+}
