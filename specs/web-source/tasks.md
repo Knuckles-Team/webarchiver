@@ -22,5 +22,5 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [ ] T016 [US16] CONN-WEBARCHIVER-WEB-SOURCE-R003.3 Agent-definition prompts and workflow skills.
 - [ ] T017 [US1] CONN-WEBARCHIVER-WEB-SOURCE-R004 Adopt scion-sdk 0.10.0 import paths. Size: S, 1 PR, 30 minutes.
 - [ ] T018 [US1] CONN-WEBARCHIVER-WEB-SOURCE-R005 Pack extends only the core ontology.
-- [x] T019 [US1] CONN-WEBARCHIVER-WEB-SOURCE-R006 Serve the scion-sdk 0.17 line: move the pin, relock, and bind the test.
+- [x] T019 [US1] CONN-WEBARCHIVER-WEB-SOURCE-R006 Run on the scion-sdk the connector declares: bind the installed-version test.
 - [x] T020 [US1] CONN-WEBARCHIVER-WEB-SOURCE-R007 Emit the anchor edge of the capture helper on the shared citation contract and bind the tests.
