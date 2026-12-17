@@ -24,3 +24,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [ ] T018 [US1] CONN-WEBARCHIVER-WEB-SOURCE-R005 Pack extends only the core ontology.
 - [x] T019 [US1] CONN-WEBARCHIVER-WEB-SOURCE-R006 Run on the scion-sdk the connector declares: bind the installed-version test.
 - [x] T020 [US1] CONN-WEBARCHIVER-WEB-SOURCE-R007 Emit the anchor edge of the capture helper on the shared citation contract and bind the tests.
+- [ ] T021 [US1] CONN-WEBARCHIVER-WEB-SOURCE-R008 The connector declares what it provides to the core.
