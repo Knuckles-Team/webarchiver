@@ -181,6 +181,8 @@ The fleet operator and the business agents rely on this behaviour of `webarchive
 - **FR-014**: Ontology roll-up and tool-use contracts. Rows: `CONN-WEBARCHIVER-WEB-SOURCE-R003.1`.
 - **FR-015**: Data location and routing. Rows: `CONN-WEBARCHIVER-WEB-SOURCE-R003.2`.
 - **FR-016**: Agent-definition prompts and workflow skills. Rows: `CONN-WEBARCHIVER-WEB-SOURCE-R003.3`.
+- **FR-017**: Market Research Analyst agent. Rows: `CONN-WEBARCHIVER-WEB-SOURCE-R008`.
+- **FR-018**: Web Capture Operator agent. Rows: `CONN-WEBARCHIVER-WEB-SOURCE-R009`.
 
 ## Success Criteria
 
@@ -200,6 +202,8 @@ The fleet operator and the business agents rely on this behaviour of `webarchive
 - **SC-014**: Every class reaches a core class, and the pack's tools, skills and prompts equal the served ones. Rows: `CONN-WEBARCHIVER-WEB-SOURCE-R003.1`.
 - **SC-015**: The SDK parser accepts every contract, and the contracts cover every served tool and result class. Rows: `CONN-WEBARCHIVER-WEB-SOURCE-R003.2`.
 - **SC-016**: Both prompts and both skills are served, each prompt names its goal, tools, skills, data, guardrails and output, and the stubs are gone. Rows: `CONN-WEBARCHIVER-WEB-SOURCE-R003.3`.
+- **SC-017**: The prompt `webarchiver_market_researcher` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-WEBARCHIVER-WEB-SOURCE-R008`.
+- **SC-018**: The prompt `webarchiver_operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-WEBARCHIVER-WEB-SOURCE-R009`.
 
 ## Assumptions
 
@@ -251,3 +255,5 @@ The capture classes join with the classes other fleet connectors serve through t
 | FR-014 | `CONN-WEBARCHIVER-WEB-SOURCE-R003.1` | plan.md Production caller chain | T-014 | tests/test_content_pack.py::test_every_class_rolls_up_to_medulla_core |
 | FR-015 | `CONN-WEBARCHIVER-WEB-SOURCE-R003.2` | plan.md Production caller chain | T-015 | tests/test_content_pack.py::test_access_contracts_route_every_class_to_a_served_tool |
 | FR-016 | `CONN-WEBARCHIVER-WEB-SOURCE-R003.3` | plan.md Production caller chain | T-016 | tests/test_content_pack.py::test_prompts_and_skills_are_served_as_agent_definitions |
+| FR-017 | `CONN-WEBARCHIVER-WEB-SOURCE-R008` | [plan.md](plan.md) | T-017 | [test-spec.md](test-spec.md) |
+| FR-018 | `CONN-WEBARCHIVER-WEB-SOURCE-R009` | [plan.md](plan.md) | T-018 | [test-spec.md](test-spec.md) |

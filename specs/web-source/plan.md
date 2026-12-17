@@ -49,6 +49,14 @@ No unknowns. Every row names its code and test; the caller chain of each row was
 
 ## Phase 1: Design
 
+1. **Owner.** The webarchiver package owns its agent prompts and their rows.
+2. **Cohesion.** Each prompt sits beside the capture skills it names and changes with them.
+3. **Dependency direction.** Prompts name only tools and skills of this package.
+4. **Interface depth.** None: a prompt file is served as is and no abstraction is added.
+5. **Special cases.** None: every prompt is served the same way.
+6. **State.** None: a prompt holds no lifecycle.
+7. **Environment.** None: nothing varies per deployment.
+
 ### Summary
 
 This plan states how `webarchiver` delivers the rows of `CONN-WEBARCHIVER-WEB-SOURCE`. The live caller is the `webarchiver-mcp` console script. The owner is the `webarchiver` package. The rows reuse the `scion-sdk` helpers and add no second authority. The plan changes no runtime code.
@@ -185,7 +193,7 @@ None. The constitution check passed.
 
 ### Cross-repo seams
 
-None. The rows depend only on the published `scion-sdk` package, which the connector imports.
+- `CONN-WEBARCHIVER-WEB-SOURCE-R007`: the source-citation-link seam (`contracts/source-citation-link.md`); the provider is `SCION-SOURCE-INGEST-R926.17`.
 
 ### Phase 2: Task approach
 
@@ -207,7 +215,7 @@ None. The constitution check passed.
 
 ### Cross-repo seams
 
-None. The rows depend only on the published `scion-sdk` package, which the connector imports.
+- `CONN-WEBARCHIVER-WEB-SOURCE-R007`: the source-citation-link seam (`contracts/source-citation-link.md`); the provider is `SCION-SOURCE-INGEST-R926.17`.
 
 ### Adoption of scion-sdk 0.10.0 (CONN-WEBARCHIVER-WEB-SOURCE-R004)
 
@@ -246,7 +254,9 @@ None. The constitution check passed.
 - `CONN-WEBARCHIVER-WEB-SOURCE-R001.10`: the `webarchiver-mcp` console script runs `webarchiver.mcp_server:mcp_server`, which calls `register_web_source_tools` (webarchiver/mcp_server.py:46) over `WebarchiverSource` (webarchiver/api/web_source.py:31); the SDK conformance kit runs against the served connector in process.
 - `CONN-WEBARCHIVER-WEB-SOURCE-R001.11`: `webarchiver-mcp` in `pyproject.toml` runs `webarchiver.mcp_server:mcp_server`, which builds the server from the `scion_sdk.connector` entry point `webarchiver` (`webarchiver/__init__.py:0`); `connector_name("webarchiver")` in the SDK resolves the same entry point name for the content pack, the manifest and the ingest binding.
 - `CONN-WEBARCHIVER-WEB-SOURCE-R002`: the `webarchiver-mcp` console script runs `webarchiver.mcp_server:mcp_server`, which calls `register_web_source_tools` (webarchiver/mcp_server.py:46) over `WebarchiverSource` (webarchiver/api/web_source.py:31).
+- `CONN-WEBARCHIVER-WEB-SOURCE-R008`: MCP `prompts/list` -> `webarchiver/prompts/webarchiver_market_researcher.json` served by the SDK from the package.
+- `CONN-WEBARCHIVER-WEB-SOURCE-R009`: MCP `prompts/list` -> `webarchiver/prompts/webarchiver_operator.json` served by the SDK from the package.
 
 ## Cross-repo seams
 
-None. The rows depend only on the published `scion-sdk` package, which the connector imports.
+- `CONN-WEBARCHIVER-WEB-SOURCE-R007`: the source-citation-link seam (`contracts/source-citation-link.md`); the provider is `SCION-SOURCE-INGEST-R926.17`.
