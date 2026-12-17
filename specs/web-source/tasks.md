@@ -26,3 +26,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [x] T020 [US1] CONN-WEBARCHIVER-WEB-SOURCE-R007 Emit the anchor edge of the capture helper on the shared citation contract and bind the tests.
 - [ ] T021 [US1] CONN-WEBARCHIVER-WEB-SOURCE-R008 Market Research Analyst agent.
 - [ ] T022 [US1] CONN-WEBARCHIVER-WEB-SOURCE-R009 Web Capture Operator agent.
+- [ ] T023 [US1] CONN-WEBARCHIVER-WEB-SOURCE-R010 The connector declares what it provides to the core.
