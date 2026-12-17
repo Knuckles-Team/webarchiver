@@ -1,217 +1,82 @@
 # Webarchiver
-## MCP
 
-![PyPI - Version](https://img.shields.io/pypi/v/webarchiver)
-![MCP Server](https://badge.mcpx.dev?type=server 'MCP Server')
-![PyPI - Downloads](https://img.shields.io/pypi/dd/webarchiver)
-![GitHub Repo stars](https://img.shields.io/github/stars/Knuckles-Team/webarchiver)
-![GitHub forks](https://img.shields.io/github/forks/Knuckles-Team/webarchiver)
-![GitHub contributors](https://img.shields.io/github/contributors/Knuckles-Team/webarchiver)
-![PyPI - License](https://img.shields.io/pypi/l/webarchiver)
-![GitHub](https://img.shields.io/github/license/Knuckles-Team/webarchiver)
-![GitHub last commit (by committer)](https://img.shields.io/github/last-commit/Knuckles-Team/webarchiver)
-![GitHub pull requests](https://img.shields.io/github/issues-pr/Knuckles-Team/webarchiver)
-![GitHub closed pull requests](https://img.shields.io/github/issues-pr-closed/Knuckles-Team/webarchiver)
-![GitHub issues](https://img.shields.io/github/issues/Knuckles-Team/webarchiver)
-![GitHub top language](https://img.shields.io/github/languages/top/Knuckles-Team/webarchiver)
-![GitHub language count](https://img.shields.io/github/languages/count/Knuckles-Team/webarchiver)
-![GitHub repo size](https://img.shields.io/github/repo-size/Knuckles-Team/webarchiver)
-![GitHub repo file count (file type)](https://img.shields.io/github/directory-file-count/Knuckles-Team/webarchiver)
-![PyPI - Wheel](https://img.shields.io/pypi/wheel/webarchiver)
-![PyPI - Implementation](https://img.shields.io/pypi/implementation/webarchiver)
+[Pages](https://knuckles-team.github.io/webarchiver/) | [Canopy](https://knuckles-team.github.io/architecture/#repo=webarchiver) | [Organization](https://knuckles-team.github.io/)
 
-> **Documentation** — Installation, deployment, and usage across the API, CLI, MCP,
-> and A2A agent interfaces are maintained in the
-> [official documentation](https://knuckles-team.github.io/webarchiver/).
+[![PyPI](https://img.shields.io/pypi/v/webarchiver)](https://pypi.org/project/webarchiver/) [![License](https://img.shields.io/pypi/l/webarchiver)](LICENSE) [![CI](https://github.com/Knuckles-Team/webarchiver/actions/workflows/connector.yml/badge.svg)](https://github.com/Knuckles-Team/webarchiver/actions/workflows/connector.yml)
 
----
+Fetch web pages politely, extract their main text as markdown, render them in a browser, take screenshots, list links and discover the pages of a site.
 
-## Overview
+## What you can ask
 
-Governed web fetch, extract, render, screenshot and link connector
+- Fetch this article and give me its title, author and text as markdown.
+- List every outbound link on this page.
+- Take a screenshot of our status page and tell me what it shows.
 
-The [documentation site](https://knuckles-team.github.io/webarchiver/) contains the
-full API, deployment, security, and operational reference. This README is the concise
-entry point for installation and the supported runtime surfaces.
-
-`webarchiver` is the fleet's web fetch and scrape connector. It reads public web
-pages under an explicit policy and returns typed results an agent or the graph
-can ingest: raw pages, extracted main content with document metadata, rendered
-DOMs, full-page screenshots and outbound links. It holds no credentials.
-
----
-
-## Key Features
-
-- **Governed fetch** — robots.txt, a per-domain rate limit, size and
-  content-type caps, re-checked redirects and egress pinning that refuses
-  private and loopback destinations. Every refusal has a typed reason.
-- **Main-content extraction** — clean text and markdown with title, author,
-  published date, canonical URL, content digest and links.
-- **Rendering** — headless Chromium for pages built by scripts, with ad and
-  tracker requests aborted and fixed overlays removed.
-- **Screenshots** — full-page PNG captures.
-- **Site crawl** — a bounded breadth-first walk from one seed URL that returns
-  page URLs (up to 1000) under the same robots and rate policy.
-- **One tool per operation** — `web_fetch`, `web_extract`,
-  `web_render`, `web_screenshot`, `web_crawl` and `web_links`, all
-  read-only.
-- **Shared web-source contract** — `web_fetch` and `web_extract` are the
-  scion-sdk web-source contract's tools: the same request, page
-  result and refusal reasons as every page connector, including the ArchiveBox
-  connector. Each page names its `backend` (`webarchiver`).
-
----
-
-## Quick start
-
-Install the package and run its generated entry points:
+## Use it through Arbora
 
 ```bash
-python -m pip install "webarchiver[mcp]"
-webarchiver-mcp
+arbora plugin install --harness <harness>
 ```
 
-For an on-demand run, use `uvx`:
+`<harness>` is one of `claude-code`, `opencode`, `codex`, `grok`. Then ask your harness to find the tools: `find(intent="Webarchiver tools")`. Arbora serves this connector as the fleet server `webarchiver`.
+
+If `find` does not list the tools, the connector is not enabled in your Arbora yet. Ask the operator of your Arbora to enable `webarchiver`, or start it yourself as below.
+
+Without Arbora, install the package and start the server yourself:
 
 ```bash
-uvx --from "webarchiver[mcp]" webarchiver-mcp
+pip install webarchiver
+webarchiver --transport stdio
 ```
 
-The networked server binds to loopback by default:
+## Example
 
-```bash
-webarchiver-mcp --transport streamable-http --host 127.0.0.1 --port 8000
+Returns the outbound http(s) links found on the page; nothing is changed anywhere.
+
+```python
+act(
+    op="fleet.call",
+    params={
+        "server": "webarchiver",
+        "tool": "web_links",
+        "arguments": {"url": "https://example.com/"},
+    },
+)
 ```
 
----
+## Tools by purpose
 
-## Architecture
+6 tools; 6 only read and change nothing. The last column names every tool that changes or removes data.
 
-The provider keeps the boundary between transport and domain code explicit:
+| Purpose | What you can do | Tools that change or remove data |
+|---|---|---|
+| Fetch and extract | Fetch a page while honouring robots.txt and rate limits, or extract its main content as markdown. | none |
+| Render and screenshot | Load a page in a headless browser to get its rendered DOM or a PNG screenshot. | none |
+| Links and crawling | List the links of one page or discover up to 1000 page URLs from a starting address. | none |
 
-```text
-client → MCP entry point → one tool per operation → fetch policy → web
-                                  └── skills, prompts, ontology, connector presets
-```
+## Settings
 
-The MCP surface has one typed, read-only tool per operation. Regenerate the tool
-fingerprints with `python scripts/generate_tool_schemas.py` after changing a tool
-contract.
+| Setting | Required | What it does |
+|---|---|---|
+| `WEBARCHIVER_USER_AGENT` | no | The user agent sent with every request. |
+| `WEBARCHIVER_MAX_BYTES` | no | Largest response body to accept, in bytes. |
+| `WEBARCHIVER_MIN_INTERVAL_S` | no | Minimum seconds between two requests to the same domain. |
+| `WEBARCHIVER_TIMEOUT_S` | no | Seconds to wait for a page before giving up. |
+| `WEBARCHIVER_OBEY_ROBOTS` | no | Respect robots.txt (on by default). |
+| `WEBARCHIVER_ALLOWED_PRIVATE_HOSTS` | no | Comma-separated private hosts that may be fetched; private addresses are refused otherwise. |
+| `WEBARCHIVER_ALLOW_LOOPBACK` | no | Allow fetching loopback addresses such as localhost. |
 
-<!-- MCP-TOOLS-TABLE:START -->
-<!-- MCP-TOOLS-TABLE:END -->
-
----
-
-## MCP
-
-### MCP configuration
-
-The server supports local `stdio` and authenticated `streamable-http` deployments.
-Keep endpoint, credential, selector, and TLS references in SDK configuration; do not put
-resolved values in client configuration.
-
-```json
-{
-  "mcpServers": {
-    "webarchiver-mcp": {
-      "command": "webarchiver-mcp",
-      "args": [],
-      "env": {"SYSTEMTOOL": "true"}
-    }
-  }
-}
-```
-
-For a networked deployment, use an authenticated TLS ingress and keep the allowlist in
-`MCP_ALLOWED_HOSTS`. A configured remote example is `https://service.example.invalid/mcp`;
-it is documentation-only and is never contacted by the generator.
-
-<!-- MCP-CONFIG-EXAMPLES:START -->
-
-```json
-{
-  "mcpServers": {
-    "webarchiver-mcp": {
-      "command": "webarchiver-mcp",
-      "args": ["--transport", "streamable-http", "--port", "8000"],
-      "env": {
-        "TRANSPORT": "streamable-http",
-        "HOST": "127.0.0.1",
-        "PORT": "8000",
-        "SYSTEMTOOL": "true"
-      }
-    }
-  }
-}
-```
-
-<!-- MCP-CONFIG-EXAMPLES:END -->
-
-Container builds install the published wheel for the pinned version. Publish the
-release first, then run from the repository root:
-
-```bash
-docker build --file docker/Dockerfile --target mcp -t webarchiver:<version>-mcp .
-```
-
-Deploy reviewed images by digest (`webarchiver@sha256:<digest>`) and include
-`--cap-drop=ALL` in the runtime policy. The [deployment guide](https://knuckles-team.github.io/webarchiver/deployment/)
-contains the complete transport and container examples.
-
----
-
-## Documentation
-
-Use the [Pages documentation](https://knuckles-team.github.io/webarchiver/) for
-installation details, API capabilities, deployment profiles, platform integration,
-and the concept registry. The concise local references remain available at:
-
-- [Installation](docs/installation.md)
-- [Usage](docs/usage.md)
-- [Deployment](docs/deployment.md)
-- [Platform](docs/platform.md)
-- [Concept registry](docs/concepts.md)
-
----
+Transport, port, TLS profile and telemetry settings that every connector shares come from the SDK (`SCION_*` and `MCP_*`; see the scion-sdk documentation). Secrets are never written to logs.
 
 ## Development
 
-Create an isolated branch, install the test extra, and run the complete local gate:
-
 ```bash
-uv sync --extra test
-pytest tests -q
-pre-commit run --all-files
+scripts/bootstrap.sh
+uv run pytest
 ```
 
-Keep MCP examples and environment documentation aligned with the implemented settings.
-Add focused positive and adversarial tests for every behavior change. See
-`AGENTS.md` for the current module ownership and release checks.
-
----
+Architecture and the full environment-variable reference are in [`docs/`](docs/).
 
 ## License
 
-This project is distributed under the MIT license. See [LICENSE](LICENSE) for the
-complete terms.
-
----
-
-## Repository Owners
-
-<img width="100%" height="180em" src="https://github-readme-stats.vercel.app/api?username=example&show_icons=true&hide_border=true&&count_private=true&include_all_commits=true" />
-
-![GitHub followers](https://img.shields.io/github/followers/example)
-![GitHub User's stars](https://img.shields.io/github/stars/example)
-
----
-
-## Contribute
-
-Contributions are welcome! Please ensure code quality by running local checks before submitting pull requests:
-- Format code using `ruff format .`
-- Lint code using `ruff check .`
-- Validate type-safety with `mypy .`
-- Run test suites using `pytest`
+MIT. See [LICENSE](LICENSE).
