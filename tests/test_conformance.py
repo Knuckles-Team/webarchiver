@@ -2,11 +2,8 @@
 
 from __future__ import annotations
 
-from dataclasses import replace
-
 import pytest
 from fastmcp import Client
-from scion_sdk.testing._routed_http_server import RoutedHttpServer, RoutedRequest
 from scion_sdk.testing.web_source_conformance import (
     check_web_source,
     fastmcp_caller,
@@ -21,16 +18,14 @@ INTERVAL = 0.3
 
 
 class VirtualClock:
-    """The rate limiter's clock and sleeper: time moves only when it sleeps.
+    """The rate limiter's clock and sleeper, and the fixture site's arrival clock.
 
-    The kit measures spacing between page arrivals. Real arrival times are
-    stamped by a server thread, so scheduler delay under load moves them; the
-    limiter's own grants, read off this clock, cannot be moved.
+    Time moves only when the limiter sleeps, so the spacing the kit measures
+    between page arrivals cannot be moved by scheduler delay under load.
     """
 
     def __init__(self) -> None:
         self.now = 1000.0
-        self.grants: list[float] = []
 
     def __call__(self) -> float:
         return self.now
@@ -38,41 +33,9 @@ class VirtualClock:
     async def sleep(self, seconds: float) -> None:
         self.now += seconds
 
-    def watch(self, limiter: object) -> None:
-        acquire = limiter.acquire  # type: ignore[attr-defined]
-
-        async def acquire_and_record(origin: str) -> None:
-            await acquire(origin)
-            self.grants.append(self.now)
-
+    def drive(self, limiter: object) -> None:
         limiter.clock = self  # type: ignore[attr-defined]
         limiter.sleep = self.sleep  # type: ignore[attr-defined]
-        limiter.acquire = acquire_and_record  # type: ignore[attr-defined]
-
-
-class VirtualTimeSite:
-    """The fixture site, with each request stamped by the limiter's grant.
-
-    Each fetch takes one grant and then sends one request, in order, so the
-    nth request on the site is the nth grant on the clock.
-    """
-
-    def __init__(self, site: RoutedHttpServer, clock: VirtualClock) -> None:
-        self._site = site
-        self._clock = clock
-
-    @property
-    def base_url(self) -> str:
-        return self._site.base_url
-
-    @property
-    def requests(self) -> list[RoutedRequest]:
-        return [
-            replace(request, at=at)
-            for request, at in zip(
-                self._site.requests, self._clock.grants, strict=False
-            )
-        ]
 
 
 async def _run_kit(
@@ -82,14 +45,13 @@ async def _run_kit(
     monkeypatch.setenv("WEBARCHIVER_ALLOW_LOOPBACK", "true")
     monkeypatch.setenv("WEBARCHIVER_MIN_INTERVAL_S", str(interval))
     clock = VirtualClock()
-    clock.watch(auth_module.get_client().fetcher.limiter)
+    clock.drive(auth_module.get_client().fetcher.limiter)
     server, _args, _mw = get_mcp_instance(command_args=[])
-    with fixture_site() as real_site:
-        site = VirtualTimeSite(real_site, clock)
+    with fixture_site(clock=clock) as site:
         async with Client(server) as client:
             report = await check_web_source(
                 fastmcp_caller(client),
-                site,  # type: ignore[arg-type]
+                site,
                 backend="webarchiver",
                 served_tools=await served_tool_schemas(client),
                 min_interval_s=kit_interval,
