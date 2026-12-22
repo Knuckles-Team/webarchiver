@@ -263,6 +263,7 @@ The rows of `CONN-WEBARCHIVER-WEB-SOURCE-R020` start at the host call, reach the
 
 ## Cross-repo seams
 
+- Contract — shared vocabulary, roles and write rules: `CONN-WEBARCHIVER-WEB-SOURCE-R020.1`. Contract: [household-and-outreach-seam.md](contracts/household-and-outreach-seam.md).
 - source-citation-link: capture anchor: `CONN-WEBARCHIVER-WEB-SOURCE-R007`. Contract: [source-citation-link.md](contracts/source-citation-link.md).
 
 The rows depend only on the published `scion-sdk` package, which the connector imports.
