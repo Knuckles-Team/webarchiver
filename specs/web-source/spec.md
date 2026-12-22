@@ -19,6 +19,8 @@ The search covered `specs/` of this repository and the SDK and arbora specs. Thi
 
 Considered: `archivebox-api` (it serves `web_fetch` and `web_extract` of the same SDK contract through an ArchiveBox server, which stores a snapshot of each page) and `lucerna-mcp` (it searches and administers an OpenSearch index and reads no page). Neither renders, captures or crawls a page without an archive server, so this connector does.
 
+The planned `cornucopia-connector` (food providers with an interface) and `prospector-connector` (map and registry data) read no page. They take the offers and contacts that this connector reads.
+
 ## Scope and interfaces
 
 In scope: the web-source tools and their mapping onto the SDK contract.
@@ -162,10 +164,20 @@ The fleet operator and the business agents rely on this behaviour of `webarchive
 
 1. **Given** the `webarchiver` connector built from the default branch, **When** `tests/test_content_pack.py::test_prompts_and_skills_are_served_as_agent_definitions` runs, **Then** both prompts and both skills are served, each prompt names its goal, tools, skills, data, guardrails and output, and the stubs are gone.
 
+### User Story 17 - Read offers and public contacts (Priority: P2)
+
+A person checks a weekly page for offers, and a business reads the contact page of one prospect.
+
+**Acceptance Scenarios**:
+
+1. **Given** a page with structured offers, **When** it is read, **Then** each offer has a price, a currency and a read time (`CONN-WEBARCHIVER-WEB-SOURCE-R020.1`).
+2. **Given** a site that refuses unsolicited messages, **When** its contacts are read, **Then** no address returns and the quoted statement does (`CONN-WEBARCHIVER-WEB-SOURCE-R020.2`).
+
 ### Edge Cases
 
 - The vendor service is unreachable or rejects the credential: the connector returns the SDK typed error and never a partial result.
 - An argument outside the documented inputs is refused with the SDK typed refusal and causes no effect on the vendor service.
+- An obfuscated address that a browser shows after a click is not read (`CONN-WEBARCHIVER-WEB-SOURCE-R020.2`).
 
 ## Requirements
 
@@ -185,6 +197,7 @@ The fleet operator and the business agents rely on this behaviour of `webarchive
 - **FR-014**: Ontology roll-up and tool-use contracts. Rows: `CONN-WEBARCHIVER-WEB-SOURCE-R003.1`.
 - **FR-015**: Data location and routing. Rows: `CONN-WEBARCHIVER-WEB-SOURCE-R003.2`.
 - **FR-016**: Agent-definition prompts and workflow skills. Rows: `CONN-WEBARCHIVER-WEB-SOURCE-R003.3`.
+- **FR-017**: A public page returns typed offers and shown contacts under the page policy. Rows: `CONN-WEBARCHIVER-WEB-SOURCE-R020`.
 
 ## Success Criteria
 
@@ -204,6 +217,7 @@ The fleet operator and the business agents rely on this behaviour of `webarchive
 - **SC-014**: Every class reaches a core class, and the pack's tools, skills and prompts equal the served ones. Rows: `CONN-WEBARCHIVER-WEB-SOURCE-R003.1`.
 - **SC-015**: The SDK parser accepts every contract, and the contracts cover every served tool and result class. Rows: `CONN-WEBARCHIVER-WEB-SOURCE-R003.2`.
 - **SC-016**: Both prompts and both skills are served, each prompt names its goal, tools, skills, data, guardrails and output, and the stubs are gone. Rows: `CONN-WEBARCHIVER-WEB-SOURCE-R003.3`.
+- **SC-017**: No returned contact is absent from the page that it cites. Rows: `CONN-WEBARCHIVER-WEB-SOURCE-R020.2`.
 
 ## Assumptions
 

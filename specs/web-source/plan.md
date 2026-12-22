@@ -219,9 +219,21 @@ None. The rows depend only on the published `scion-sdk` package, which the conne
 - State. None.
 - Environment. None. The pin is package metadata, not environment code.
 
+### A page gives typed offers and public contacts (CONN-WEBARCHIVER-WEB-SOURCE-R020)
+
+- **Owner:** this connector; the change sits in `webarchiver/api/contacts.py` (new), `webarchiver/api/offers.py` (new), `webarchiver/api/policy.py`.
+- **Cohesion:** two pure readers over the existing fetch, no state.
+- **Dependency direction:** The tools call the client methods, and the client calls the SDK transport. Nothing imports another connector.
+- **Interface depth:** 3 rows, each with one small tool contract or one packaged file. Call sites: the served tools and their tests.
+- **Special cases:** None beyond the typed refusals of the rows.
+- **State:** None. The upstream system holds every record.
+- **Environment:** Offline tests with recorded answers; one live read needs the settings of the connector.
+
 ## Phase 2: Task approach
 
 `tasks.md` holds one task per row, producer first. Rows that depend on none run in parallel. A task is checked when its `Spec:` trailer is on the default branch.
+
+The tasks of `CONN-WEBARCHIVER-WEB-SOURCE-R020` follow the row order: declaration first, tools next, the packaged prompt last.
 
 ## Complexity Tracking
 
@@ -247,6 +259,10 @@ None. The constitution check passed.
 - `CONN-WEBARCHIVER-WEB-SOURCE-R001.11`: `webarchiver-mcp` in `pyproject.toml` runs `webarchiver.mcp_server:mcp_server`, which builds the server from the `scion_sdk.connector` entry point `webarchiver` (`webarchiver/__init__.py:0`); `connector_name("webarchiver")` in the SDK resolves the same entry point name for the content pack, the manifest and the ingest binding.
 - `CONN-WEBARCHIVER-WEB-SOURCE-R002`: the `webarchiver-mcp` console script runs `webarchiver.mcp_server:mcp_server`, which calls `register_web_source_tools` (webarchiver/mcp_server.py:46) over `WebarchiverSource` (webarchiver/api/web_source.py:31).
 
+The rows of `CONN-WEBARCHIVER-WEB-SOURCE-R020` start at the host call, reach the served tool and end at the client method that each row names.
+
 ## Cross-repo seams
 
-None. The rows depend only on the published `scion-sdk` package, which the connector imports.
+- source-citation-link: capture anchor: `CONN-WEBARCHIVER-WEB-SOURCE-R007`. Contract: [source-citation-link.md](contracts/source-citation-link.md).
+
+The rows depend only on the published `scion-sdk` package, which the connector imports.

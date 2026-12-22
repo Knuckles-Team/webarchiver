@@ -25,3 +25,6 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [x] T019 [US1] CONN-WEBARCHIVER-WEB-SOURCE-R006 Serve the scion-sdk 0.17 line: move the pin, relock, and bind the test.
 - [x] T020 [US1] CONN-WEBARCHIVER-WEB-SOURCE-R007 Emit the anchor edge of the capture helper on the shared citation contract and bind the tests.
 - [x] T030 [US1] CONN-WEBARCHIVER-WEB-SOURCE-R011 Move the shared packages to the scion-sdk extras, relock, and bind the tests.
+- [ ] T031 [US1] CONN-WEBARCHIVER-WEB-SOURCE-R020.1 Offers from structured data of a page
+- [ ] T032 [US1] CONN-WEBARCHIVER-WEB-SOURCE-R020.2 Contacts that an organization publishes on its own site
+- [ ] T033 [US1] CONN-WEBARCHIVER-WEB-SOURCE-R020.3 Agents of the connector cover both tools
