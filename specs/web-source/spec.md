@@ -15,6 +15,10 @@ A person asks the platform to research a topic on the web. The platform stores e
 
 The search covered `specs/` of this repository and the SDK and arbora specs. This repository had no spec for page fetch. The SDK owns only the contract (`SCION-SOURCE-INGEST-R005.40`). The behavior of this one external system belongs here.
 
+## Overlap check
+
+Considered: `archivebox-api` (it serves `web_fetch` and `web_extract` of the same SDK contract through an ArchiveBox server, which stores a snapshot of each page) and `lucerna-mcp` (it searches and administers an OpenSearch index and reads no page). Neither renders, captures or crawls a page without an archive server, so this connector does.
+
 ## Scope and interfaces
 
 In scope: the web-source tools and their mapping onto the SDK contract.
